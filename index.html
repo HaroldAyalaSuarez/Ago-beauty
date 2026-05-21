@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- GSAP y ScrollTrigger desde CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+            }
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGO BEAUTY · Jabones Artesanales en Barra</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">AGO BEAUTY</div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="#beneficios">Beneficios</a>
+            <a href="#testimonios">Testimonios</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECCIÓN HERO (con canvas 3D) -->
+        <section id="inicio" class="section hero">
+            <div class="hero-container">
+                <div class="hero-text">
+                    <h1>CONECTA Y CUIDA NATURALMENTE</h1>
+                    <p>Descubre nuestros shampoos en barra elaborados con ingredientes naturales que cuidan tu cabello mientras reducen el impacto ambiental. Una experiencia fresca, elegante y sostenible para tu rutina diaria.</p>
+                    <button id="btn-explorar">Explorar productos →</button>
+                </div>
+                <div class="hero-3d">
+                    <canvas id="webgl"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN QUIÉNES SOMOS (storytelling) -->
+        <section class="section about">
+            <div class="content">
+                <h2>🌿 Hechos con amor y tradición</h2>
+                <p>En AGO BEAUTY creemos que cuidar tu piel y el planeta no están reñidos. Nuestros jabones artesanales se elaboran con ingredientes orgánicos, sin plásticos ni químicos agresivos.</p>
+                <p>Cada barra es única, hecha a mano en Colombia con métodos sostenibles.</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN PRODUCTOS (con imágenes y tarjetas) -->
+        <section id="productos" class="section products-section">
+            <h2>📸 Nuestros jabones artesanales</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="img/shamarcilla.jpg" alt="Jabón de arcilla">
+                    <h3>Jabón de Arcilla</h3>
+                    <p>Purifica y equilibra la piel grasa</p>
+                    <span class="price">$12.900</span>
+                    <button class="btn-product">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="img/shamcarbon.jpg" alt="Jabón de carbón">
+                    <h3>Jabón de Carbón</h3>
+                    <p>Detox profundo, ideal para espinillas</p>
+                    <span class="price">$14.900</span>
+                    <button class="btn-product">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="img/shamavena.jpg" alt="Jabón de avena">
+                    <h3>Jabón de Avena</h3>
+                    <p>Calma y suaviza pieles sensibles</p>
+                    <span class="price">$11.900</span>
+                    <button class="btn-product">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="img/shamsimple.jpg" alt="Jabón de caléndula">
+                    <h3>Jabón de Caléndula</h3>
+                    <p>Regenera y calma irritaciones</p>
+                    <span class="price">$13.900</span>
+                    <button class="btn-product">Comprar</button>
+                </div>
+            </div>
+            <p class="gallery-description">Cada barra es única, elaborada con amor y respeto por la naturaleza.</p>
+        </section>
+
+        <!-- SECCIÓN BENEFICIOS -->
+        <section id="beneficios" class="section benefits-section">
+            <h2>✨ Beneficios que notarás</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="icon">🌱</div>
+                    <h3>100% Natural</h3>
+                    <p>Ingredientes orgánicos, sin químicos ni parabenos</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">💧</div>
+                    <h3>Hidratación profunda</h3>
+                    <p>Aceites esenciales que nutren tu piel</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">📦</div>
+                    <h3>Envases compostables</h3>
+                    <p>Cero plástico, todo es biodegradable</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🧼</div>
+                    <h3>Ideal para piel sensible</h3>
+                    <p>Hipolergénico, suave y calmante</p>
+                </div>
+            </div>
+        </section>
+        <!-- SECCIÓN TESTIMONIOS -->
+        <section id="testimonios" class="section testimonials-section">
+            <h2>💬 Lo que dicen nuestros clientes</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>"Mi cabello nunca había estado tan suave. Dejé los shampoos industriales gracias a AGO BEAUTY."</p>
+                    <h4>— Ana R.</h4>
+                </div>
+                <div class="testimonial-card">
+                    <p>"El jabón de arcilla es perfecto para mi piel grasa. ¡Huele increíble!"</p>
+                    <h4>— Carlos M.</h4>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Además de efectivos, son amigables con el ambiente. ¡Los recomiendo 100%!"</p>
+                    <h4>— Valeria S.</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CONTACTO -->
+        <section id="contacto" class="section contact-section">
+            <h2>📞 Hablemos</h2>
+            <p>¿Quieres hacer un pedido personalizado o tienes dudas? Escríbenos.</p>
+            <form>
+                <input type="text" placeholder="Tu nombre" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <textarea rows="4" placeholder="Mensaje..."></textarea>
+                <button type="submit">Enviar mensaje</button>
+            </form>
+            <p><strong>Email:</strong> hola@agobeauty.com | <strong>Instagram:</strong> @agobeauty</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 AGO BEAUTY · Jabones artesanales en barra · Hecho con amor por la naturaleza</p>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>

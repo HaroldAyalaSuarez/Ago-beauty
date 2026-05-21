@@ -1,0 +1,409 @@
+/* ========== RESET Y TIPOGRAFÍA ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body, html {
+    font-family: 'Poppins', 'Segoe UI', 'Helvetica Neue', sans-serif;
+    overflow-x: hidden;
+    background-color: #0a2f2f;
+    color: #f0f9f0;
+}
+
+/* ========== CONTENEDOR DEL HERO (dos columnas) ========== */
+.hero-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    width: 100%;
+}
+
+.hero-text {
+    flex: 1;
+    min-width: 280px;
+}
+
+.hero-3d {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ========== CANVAS 3D ========== */
+#webgl {
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 1 / 1;
+    border-radius: 32px;
+    background: #071a2b;
+    outline: none;
+    box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#webgl:hover {
+    transform: scale(1.02);
+}
+
+/* ========== CAPA DE INTERFAZ ========== */
+header, main {
+    position: relative;
+    z-index: 10;
+    pointer-events: none;
+}
+
+header a, main section, button {
+    pointer-events: auto;
+}
+
+/* ========== HEADER ========== */
+header {
+    width: 100%;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 47, 47, 0.7);
+    border-bottom: 1px solid rgba(140, 210, 190, 0.4);
+}
+
+header .logo {
+    font-weight: 600;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #ffffff, #b2dfd0, #5f9e8e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+header nav a {
+    color: #e6f4ef;
+    text-decoration: none;
+    margin-left: 2rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    background: rgba(95, 158, 142, 0.4);
+    padding: 0.5rem 1.2rem;
+    border-radius: 40px;
+    border: 1px solid rgba(140, 210, 190, 0.3);
+}
+
+header nav a:hover {
+    background: rgba(140, 210, 190, 0.7);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* ========== ESTILOS DE SECCIONES (hero y storytelling) ========== */
+.section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 10%;
+    position: relative;
+    z-index: 10;
+    background: radial-gradient(circle at 20% 50%, rgba(75, 140, 120, 0.2), rgba(10, 47, 47, 0.6));
+    border-bottom: 1px solid rgba(140, 210, 190, 0.2);
+}
+
+.section.hero {
+    background: transparent;
+}
+
+.section .content {
+    max-width: 600px;
+    background: rgba(10, 47, 47, 0.65);
+    backdrop-filter: blur(8px);
+    padding: 2rem 2.5rem;
+    border-radius: 32px;
+    border-left: 5px solid #6abfaa;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.section .content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.2rem;
+    color: #d1efe8;
+}
+
+.section .content p, .section .content li {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #f0fcf8;
+    margin-bottom: 0.8rem;
+}
+
+.section .content ul {
+    margin-left: 1.5rem;
+}
+
+/* ========== PRODUCTOS, BENEFICIOS, TESTIMONIOS (estilos originales) ========== */
+.products-section, .benefits-section, .testimonials-section, .contact-section {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 2rem;
+}
+
+.products-section h2, .benefits-section h2, .testimonials-section h2, .contact-section h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #fff, #b2dfd0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    width: 100%;
+    margin: 1rem 0;
+}
+
+.product-card {
+    background: rgba(30, 60, 55, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 32px;
+    padding: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s;
+    border: 1px solid rgba(106, 191, 170, 0.4);
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    border-color: #6abfaa;
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 24px;
+    margin-bottom: 1rem;
+    object-fit: cover;
+    aspect-ratio: 1 / 1.2;
+}
+
+.product-card h3 {
+    font-size: 1.5rem;
+    margin: 0.8rem 0;
+    color: #d1efe8;
+}
+
+.product-card p {
+    font-size: 0.95rem;
+    color: #d0ece4;
+    line-height: 1.5;
+}
+
+.price {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #ffd966;
+    margin: 0.8rem 0;
+}
+
+.btn-product {
+    background: #6abfaa;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 40px;
+    color: #0a2f2f;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-product:hover {
+    background: #ffd966;
+    transform: scale(1.02);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    width: 100%;
+}
+
+.benefit-card {
+    background: rgba(255,255,240,0.1);
+    border-radius: 28px;
+    padding: 2rem 1rem;
+    backdrop-filter: blur(5px);
+    transition: all 0.2s;
+}
+
+.benefit-card:hover {
+    background: rgba(106, 191, 170, 0.2);
+    transform: scale(1.02);
+}
+
+.benefit-card .icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.benefit-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    width: 100%;
+}
+
+.testimonial-card {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 2rem;
+    border-radius: 40px;
+    border-left: 5px solid #6abfaa;
+    font-style: italic;
+}
+
+.testimonial-card p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.testimonial-card h4 {
+    margin-top: 1rem;
+    color: #b2dfd0;
+}
+
+.contact-section form {
+    max-width: 500px;
+    margin: 2rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+
+.contact-section input,
+.contact-section textarea {
+    background: rgba(255,255,245,0.9);
+    border: none;
+    padding: 1rem;
+    border-radius: 60px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #0a2f2f;
+}
+
+.contact-section textarea {
+    border-radius: 30px;
+    resize: vertical;
+}
+
+.contact-section button {
+    background: #6abfaa;
+    color: #0a2f2f;
+    font-weight: bold;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.contact-section button:hover {
+    background: #ffd966;
+}
+
+/* ========== FOOTER ========== */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: #051f1f;
+    color: #88cbb9;
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* ========== BOTONES GENERALES ========== */
+button {
+    background: rgba(95, 158, 142, 0.7);
+    border: 1px solid rgba(136, 204, 187, 0.8);
+    border-radius: 60px;
+    padding: 0.8rem 2rem;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    transition: 0.25s;
+    font-size: 1rem;
+    margin-top: 1rem;
+}
+
+button:hover {
+    background: #367A6B;
+    border-color: white;
+    transform: scale(1.02);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    header {
+        padding: 1rem 1.5rem;
+    }
+    header .logo {
+        font-size: 1.3rem;
+    }
+    header nav a {
+        margin-left: 1rem;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    .section {
+        padding: 0 6%;
+    }
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+    .hero-section p {
+        font-size: 1rem;
+    }
+    .products-grid, .benefits-grid, .testimonials-grid {
+        gap: 1rem;
+    }
+    .section .content h2 {
+        font-size: 1.8rem;
+    }
+    .section .content p, .section .content li {
+        font-size: 1rem;
+    }
+    .products-section h2, .benefits-section h2, .testimonials-section h2, .contact-section h2 {
+        font-size: 2rem;
+    }
+}
+
+/* ========== SMOOTH SCROLL ========== */
+html {
+    scroll-behavior: smooth;
+}
